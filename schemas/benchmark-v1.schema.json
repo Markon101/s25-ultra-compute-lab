@@ -1,0 +1,382 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "recorded_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence": {
+      "enum": [
+        "verified_measurement",
+        "historical_observation"
+      ]
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "soc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "android_release": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "android_sdk": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "firmware_build": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kernel": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "configured_cpus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "online_cpus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "related_cpus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "max_khz": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "related_cpus",
+              "max_khz"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "model",
+        "soc",
+        "android_release",
+        "android_sdk",
+        "firmware_build",
+        "kernel",
+        "architecture",
+        "configured_cpus",
+        "online_cpus",
+        "policies"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string"
+        },
+        "ambient_c": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "charger": {
+          "enum": [
+            "connected",
+            "disconnected",
+            "unknown"
+          ]
+        },
+        "compiler": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "flags": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preflight": {
+          "$ref": "#/$defs/sample"
+        }
+      },
+      "required": [
+        "scope",
+        "ambient_c",
+        "charger",
+        "compiler",
+        "flags",
+        "preflight"
+      ],
+      "additionalProperties": false
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "copy",
+            "chase",
+            "compute"
+          ]
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "kib_per_worker": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "iterations_per_worker": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "requested_cpu_list": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pause_s": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "mode",
+        "workers",
+        "kib_per_worker",
+        "iterations_per_worker",
+        "requested_cpu_list",
+        "pause_s",
+        "repeats"
+      ],
+      "additionalProperties": false
+    },
+    "trials": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outer_wall_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/sample"
+            }
+          },
+          "elapsed_ns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "work_units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "threads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cpu_first": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "cpu_last": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "checksum_hex": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{16}$"
+                }
+              },
+              "required": [
+                "cpu_first",
+                "cpu_last",
+                "checksum_hex"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "index",
+          "outer_wall_s",
+          "samples",
+          "elapsed_ns",
+          "work_units",
+          "threads"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "recorded_utc",
+    "evidence",
+    "device",
+    "context",
+    "test",
+    "trials"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S25 Ultra Compute Lab native trials v1",
+  "$defs": {
+    "sample": {
+      "type": "object",
+      "properties": {
+        "offset_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "placement": {
+          "type": "object",
+          "properties": {
+            "allowed_cpus": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cgroups": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "cpu": {
+                  "enum": [
+                    "/",
+                    "/top-app",
+                    "/foreground",
+                    "/background",
+                    "/moderate",
+                    "/restricted",
+                    "/system-background",
+                    "other"
+                  ]
+                },
+                "cpuset": {
+                  "enum": [
+                    "/",
+                    "/top-app",
+                    "/foreground",
+                    "/background",
+                    "/moderate",
+                    "/restricted",
+                    "/system-background",
+                    "other"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "allowed_cpus",
+            "cgroups"
+          ],
+          "additionalProperties": false
+        },
+        "requested_khz": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "thermal_millicelsius": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "battery_tenths_c": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mem_available_kib": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "offset_s",
+        "placement",
+        "requested_khz",
+        "thermal_millicelsius",
+        "battery_tenths_c",
+        "mem_available_kib"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,7 @@
+Record,Evidence,Scope,Mode,Workers,KiB per worker,Requested CPUs,Trials,Unit,Median,Min,Max
+sm-s938u-chase-1w-32768k.json,verified_measurement,background scout,chase,1,32768,4,3,ns/load,155.03,147.77,155.15
+sm-s938u-chase-1w-32k.json,verified_measurement,background scout,chase,1,32,4,3,ns/load,2.77,1.80,2.77
+sm-s938u-compute-1w-1k.json,verified_measurement,background scout,compute,1,1,4,3,Miter/s,291.75,256.64,361.68
+sm-s938u-compute-2w-1k.json,verified_measurement,background scout,compute,2,1,4-5,3,Miter/s,518.67,517.65,528.17
+sm-s938u-copy-1w-32768k.json,verified_measurement,background scout,copy,1,32768,4,3,GB/s payload,13.14,13.02,18.67
+sm-s938u-copy-2w-16384k.json,verified_measurement,background scout,copy,2,16384,4-5,3,GB/s payload,20.57,18.83,20.92

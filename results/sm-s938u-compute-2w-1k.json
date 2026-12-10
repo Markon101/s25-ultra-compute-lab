@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-10T20:06:53+00:00",
+  "evidence": "verified_measurement",
+  "device": {
+    "model": "SM-S938U",
+    "soc": "SM8750",
+    "android_release": "17",
+    "android_sdk": "37",
+    "firmware_build": "S938USQSEDZL3",
+    "kernel": "6.6.127-android15-8-p51d15ae-abogkiS938USQSEDZL3-4k",
+    "architecture": "aarch64",
+    "configured_cpus": "0-7",
+    "online_cpus": "0-7",
+    "policies": [
+      {
+        "name": "policy0",
+        "related_cpus": "0 1 2 3 4 5",
+        "max_khz": 3532800
+      },
+      {
+        "name": "policy6",
+        "related_cpus": "6 7",
+        "max_khz": 4473600
+      }
+    ]
+  },
+  "context": {
+    "scope": "background scout",
+    "ambient_c": null,
+    "charger": "unknown",
+    "compiler": "Clang 21.1.8 (aarch64-unknown-linux-android24)",
+    "flags": "-O3 -std=c11 -Wall -Wextra -Werror -pthread",
+    "preflight": {
+      "offset_s": 0.00037,
+      "placement": {
+        "allowed_cpus": "0-1,4-5",
+        "cgroups": {
+          "cpuset": "/moderate",
+          "cpu": "/background"
+        }
+      },
+      "requested_khz": {
+        "policy0": 1555200,
+        "policy6": 1017600
+      },
+      "thermal_millicelsius": {
+        "thermal_zone1:cpu-0-0-0": 42000,
+        "thermal_zone10:cpu-0-4-1": 42000,
+        "thermal_zone11:cpu-0-5-0": 40900,
+        "thermal_zone12:cpu-0-5-1": 41300,
+        "thermal_zone13:cpuss-0-0": 41700,
+        "thermal_zone14:cpuss-0-1": 42000,
+        "thermal_zone16:cpu-1-0-0": 39700,
+        "thermal_zone17:cpu-1-0-1": 39700,
+        "thermal_zone18:cpu-1-1-0": 40500,
+        "thermal_zone19:cpu-1-1-1": 39700,
+        "thermal_zone2:cpu-0-0-1": 43200,
+        "thermal_zone20:cpuss-1-0": 39700,
+        "thermal_zone21:cpuss-1-1": 40100,
+        "thermal_zone23:gpuss-0": 38800,
+        "thermal_zone24:gpuss-1": 38800,
+        "thermal_zone25:gpuss-2": 38800,
+        "thermal_zone26:gpuss-3": 39200,
+        "thermal_zone27:gpuss-4": 39600,
+        "thermal_zone28:gpuss-5": 39900,
+        "thermal_zone29:gpuss-6": 39600,
+        "thermal_zone3:cpu-0-1-0": 41700,
+        "thermal_zone30:gpuss-7": 39600,
+        "thermal_zone39:nsphvx-0": 39300,
+        "thermal_zone4:cpu-0-1-1": 41300,
+        "thermal_zone40:nsphvx-1": 39300,
+        "thermal_zone41:nsphvx-2": 39300,
+        "thermal_zone42:nsphmx-0": 39700,
+        "thermal_zone43:nsphmx-1": 39300,
+        "thermal_zone44:nsphmx-2": 40100,
+        "thermal_zone45:nsphmx-3": 39300,
+        "thermal_zone46:ddr": 40100,
+        "thermal_zone5:cpu-0-2-0": 42000,
+        "thermal_zone6:cpu-0-2-1": 41700,
+        "thermal_zone60:battery": 31600,
+        "thermal_zone7:cpu-0-3-0": 40900,
+        "thermal_zone8:cpu-0-3-1": 40900,
+        "thermal_zone9:cpu-0-4-0": 42000
+      },
+      "battery_tenths_c": null,
+      "mem_available_kib": 2758596
+    }
+  },
+  "test": {
+    "mode": "compute",
+    "workers": 2,
+    "kib_per_worker": 1,
+    "iterations_per_worker": 80000000,
+    "requested_cpu_list": "4-5",
+    "pause_s": 1,
+    "repeats": 3
+  },
+  "trials": [
+    {
+      "index": 1,
+      "outer_wall_s": 0.331692,
+      "samples": [
+        {
+          "offset_s": 0.000783,
+          "placement": {
+            "allowed_cpus": "0-1,4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 1996800,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 41700,
+            "thermal_zone10:cpu-0-4-1": 42000,
+            "thermal_zone11:cpu-0-5-0": 40900,
+            "thermal_zone12:cpu-0-5-1": 41700,
+            "thermal_zone13:cpuss-0-0": 41700,
+            "thermal_zone14:cpuss-0-1": 42000,
+            "thermal_zone16:cpu-1-0-0": 39700,
+            "thermal_zone17:cpu-1-0-1": 40100,
+            "thermal_zone18:cpu-1-1-0": 40100,
+            "thermal_zone19:cpu-1-1-1": 40100,
+            "thermal_zone2:cpu-0-0-1": 43200,
+            "thermal_zone20:cpuss-1-0": 39300,
+            "thermal_zone21:cpuss-1-1": 40100,
+            "thermal_zone23:gpuss-0": 38800,
+            "thermal_zone24:gpuss-1": 38800,
+            "thermal_zone25:gpuss-2": 38800,
+            "thermal_zone26:gpuss-3": 39200,
+            "thermal_zone27:gpuss-4": 39900,
+            "thermal_zone28:gpuss-5": 39900,
+            "thermal_zone29:gpuss-6": 39200,
+            "thermal_zone3:cpu-0-1-0": 42000,
+            "thermal_zone30:gpuss-7": 39200,
+            "thermal_zone39:nsphvx-0": 39000,
+            "thermal_zone4:cpu-0-1-1": 42400,
+            "thermal_zone40:nsphvx-1": 39300,
+            "thermal_zone41:nsphvx-2": 39300,
+            "thermal_zone42:nsphmx-0": 39700,
+            "thermal_zone43:nsphmx-1": 39300,
+            "thermal_zone44:nsphmx-2": 40100,
+            "thermal_zone45:nsphmx-3": 39700,
+            "thermal_zone46:ddr": 40100,
+            "thermal_zone5:cpu-0-2-0": 42000,
+            "thermal_zone6:cpu-0-2-1": 41700,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 41300,
+            "thermal_zone8:cpu-0-3-1": 40900,
+            "thermal_zone9:cpu-0-4-0": 42000
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2758100
+        },
+        {
+          "offset_s": 0.123647,
+          "placement": {
+            "allowed_cpus": "4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 1785600,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 41700,
+            "thermal_zone10:cpu-0-4-1": 42000,
+            "thermal_zone11:cpu-0-5-0": 41300,
+            "thermal_zone12:cpu-0-5-1": 42000,
+            "thermal_zone13:cpuss-0-0": 41700,
+            "thermal_zone14:cpuss-0-1": 42000,
+            "thermal_zone16:cpu-1-0-0": 39700,
+            "thermal_zone17:cpu-1-0-1": 39700,
+            "thermal_zone18:cpu-1-1-0": 40100,
+            "thermal_zone19:cpu-1-1-1": 39300,
+            "thermal_zone2:cpu-0-0-1": 42000,
+            "thermal_zone20:cpuss-1-0": 39300,
+            "thermal_zone21:cpuss-1-1": 39700,
+            "thermal_zone23:gpuss-0": 38800,
+            "thermal_zone24:gpuss-1": 39200,
+            "thermal_zone25:gpuss-2": 38800,
+            "thermal_zone26:gpuss-3": 39200,
+            "thermal_zone27:gpuss-4": 39900,
+            "thermal_zone28:gpuss-5": 39900,
+            "thermal_zone29:gpuss-6": 39600,
+            "thermal_zone3:cpu-0-1-0": 42400,
+            "thermal_zone30:gpuss-7": 39200,
+            "thermal_zone39:nsphvx-0": 39300,
+            "thermal_zone4:cpu-0-1-1": 43200,
+            "thermal_zone40:nsphvx-1": 39300,
+            "thermal_zone41:nsphvx-2": 39300,
+            "thermal_zone42:nsphmx-0": 39700,
+            "thermal_zone43:nsphmx-1": 39000,
+            "thermal_zone44:nsphmx-2": 40100,
+            "thermal_zone45:nsphmx-3": 39700,
+            "thermal_zone46:ddr": 40100,
+            "thermal_zone5:cpu-0-2-0": 42000,
+            "thermal_zone6:cpu-0-2-1": 41700,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 42000,
+            "thermal_zone8:cpu-0-3-1": 41700,
+            "thermal_zone9:cpu-0-4-0": 42000
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2755516
+        },
+        {
+          "offset_s": 0.244887,
+          "placement": {
+            "allowed_cpus": "4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 1555200,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 41300,
+            "thermal_zone10:cpu-0-4-1": 41700,
+            "thermal_zone11:cpu-0-5-0": 40900,
+            "thermal_zone12:cpu-0-5-1": 42000,
+            "thermal_zone13:cpuss-0-0": 41700,
+            "thermal_zone14:cpuss-0-1": 41700,
+            "thermal_zone16:cpu-1-0-0": 39700,
+            "thermal_zone17:cpu-1-0-1": 39700,
+            "thermal_zone18:cpu-1-1-0": 40100,
+            "thermal_zone19:cpu-1-1-1": 39300,
+            "thermal_zone2:cpu-0-0-1": 41700,
+            "thermal_zone20:cpuss-1-0": 39700,
+            "thermal_zone21:cpuss-1-1": 40100,
+            "thermal_zone23:gpuss-0": 38800,
+            "thermal_zone24:gpuss-1": 38800,
+            "thermal_zone25:gpuss-2": 38800,
+            "thermal_zone26:gpuss-3": 39200,
+            "thermal_zone27:gpuss-4": 39900,
+            "thermal_zone28:gpuss-5": 39600,
+            "thermal_zone29:gpuss-6": 39200,
+            "thermal_zone3:cpu-0-1-0": 42000,
+            "thermal_zone30:gpuss-7": 39600,
+            "thermal_zone39:nsphvx-0": 39300,
+            "thermal_zone4:cpu-0-1-1": 42400,
+            "thermal_zone40:nsphvx-1": 39300,
+            "thermal_zone41:nsphvx-2": 39000,
+            "thermal_zone42:nsphmx-0": 39300,
+            "thermal_zone43:nsphmx-1": 39300,
+            "thermal_zone44:nsphmx-2": 40100,
+            "thermal_zone45:nsphmx-3": 39700,
+            "thermal_zone46:ddr": 39700,
+            "thermal_zone5:cpu-0-2-0": 41700,
+            "thermal_zone6:cpu-0-2-1": 41700,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 41300,
+            "thermal_zone8:cpu-0-3-1": 41300,
+            "thermal_zone9:cpu-0-4-0": 41700
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2755264
+        }
+      ],
+      "elapsed_ns": 308479583,
+      "work_units": 160000000,
+      "threads": [
+        {
+          "cpu_first": 5,
+          "cpu_last": 5,
+          "checksum_hex": "ff8ef421ad7c6412"
+        },
+        {
+          "cpu_first": 4,
+          "cpu_last": 4,
+          "checksum_hex": "6f273a0be15210dd"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "outer_wall_s": 0.342801,
+      "samples": [
+        {
+          "offset_s": 0.003711,
+          "placement": {
+            "allowed_cpus": "0-1,4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 748800,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 39700,
+            "thermal_zone10:cpu-0-4-1": 40100,
+            "thermal_zone11:cpu-0-5-0": 39300,
+            "thermal_zone12:cpu-0-5-1": 40100,
+            "thermal_zone13:cpuss-0-0": 39700,
+            "thermal_zone14:cpuss-0-1": 40500,
+            "thermal_zone16:cpu-1-0-0": 39300,
+            "thermal_zone17:cpu-1-0-1": 39300,
+            "thermal_zone18:cpu-1-1-0": 39300,
+            "thermal_zone19:cpu-1-1-1": 39000,
+            "thermal_zone2:cpu-0-0-1": 40100,
+            "thermal_zone20:cpuss-1-0": 39300,
+            "thermal_zone21:cpuss-1-1": 39300,
+            "thermal_zone23:gpuss-0": 38400,
+            "thermal_zone24:gpuss-1": 38800,
+            "thermal_zone25:gpuss-2": 38800,
+            "thermal_zone26:gpuss-3": 38800,
+            "thermal_zone27:gpuss-4": 39600,
+            "thermal_zone28:gpuss-5": 39600,
+            "thermal_zone29:gpuss-6": 39200,
+            "thermal_zone3:cpu-0-1-0": 40100,
+            "thermal_zone30:gpuss-7": 38800,
+            "thermal_zone39:nsphvx-0": 39000,
+            "thermal_zone4:cpu-0-1-1": 40100,
+            "thermal_zone40:nsphvx-1": 39000,
+            "thermal_zone41:nsphvx-2": 39300,
+            "thermal_zone42:nsphmx-0": 39300,
+            "thermal_zone43:nsphmx-1": 39000,
+            "thermal_zone44:nsphmx-2": 40100,
+            "thermal_zone45:nsphmx-3": 39300,
+            "thermal_zone46:ddr": 39700,
+            "thermal_zone5:cpu-0-2-0": 40500,
+            "thermal_zone6:cpu-0-2-1": 40500,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 40500,
+            "thermal_zone8:cpu-0-3-1": 40100,
+            "thermal_zone9:cpu-0-4-0": 40500
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2792836
+        },
+        {
+          "offset_s": 0.133432,
+          "placement": {
+            "allowed_cpus": "4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 1785600,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 41700,
+            "thermal_zone10:cpu-0-4-1": 41700,
+            "thermal_zone11:cpu-0-5-0": 40500,
+            "thermal_zone12:cpu-0-5-1": 41700,
+            "thermal_zone13:cpuss-0-0": 41300,
+            "thermal_zone14:cpuss-0-1": 41300,
+            "thermal_zone16:cpu-1-0-0": 39700,
+            "thermal_zone17:cpu-1-0-1": 39300,
+            "thermal_zone18:cpu-1-1-0": 39700,
+            "thermal_zone19:cpu-1-1-1": 39000,
+            "thermal_zone2:cpu-0-0-1": 42000,
+            "thermal_zone20:cpuss-1-0": 39300,
+            "thermal_zone21:cpuss-1-1": 39700,
+            "thermal_zone23:gpuss-0": 38800,
+            "thermal_zone24:gpuss-1": 38800,
+            "thermal_zone25:gpuss-2": 38800,
+            "thermal_zone26:gpuss-3": 38800,
+            "thermal_zone27:gpuss-4": 39600,
+            "thermal_zone28:gpuss-5": 39200,
+            "thermal_zone29:gpuss-6": 39200,
+            "thermal_zone3:cpu-0-1-0": 41300,
+            "thermal_zone30:gpuss-7": 39200,
+            "thermal_zone39:nsphvx-0": 39300,
+            "thermal_zone4:cpu-0-1-1": 41300,
+            "thermal_zone40:nsphvx-1": 39300,
+            "thermal_zone41:nsphvx-2": 39300,
+            "thermal_zone42:nsphmx-0": 39300,
+            "thermal_zone43:nsphmx-1": 39300,
+            "thermal_zone44:nsphmx-2": 39700,
+            "thermal_zone45:nsphmx-3": 39300,
+            "thermal_zone46:ddr": 39700,
+            "thermal_zone5:cpu-0-2-0": 41700,
+            "thermal_zone6:cpu-0-2-1": 41300,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 41300,
+            "thermal_zone8:cpu-0-3-1": 40900,
+            "thermal_zone9:cpu-0-4-0": 41700
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2786660
+        },
+        {
+          "offset_s": 0.254669,
+          "placement": {
+            "allowed_cpus": "4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 1555200,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 41300,
+            "thermal_zone10:cpu-0-4-1": 41700,
+            "thermal_zone11:cpu-0-5-0": 40900,
+            "thermal_zone12:cpu-0-5-1": 41300,
+            "thermal_zone13:cpuss-0-0": 41700,
+            "thermal_zone14:cpuss-0-1": 41300,
+            "thermal_zone16:cpu-1-0-0": 39700,
+            "thermal_zone17:cpu-1-0-1": 39700,
+            "thermal_zone18:cpu-1-1-0": 39700,
+            "thermal_zone19:cpu-1-1-1": 39300,
+            "thermal_zone2:cpu-0-0-1": 41700,
+            "thermal_zone20:cpuss-1-0": 39700,
+            "thermal_zone21:cpuss-1-1": 39300,
+            "thermal_zone23:gpuss-0": 38400,
+            "thermal_zone24:gpuss-1": 38800,
+            "thermal_zone25:gpuss-2": 38400,
+            "thermal_zone26:gpuss-3": 38800,
+            "thermal_zone27:gpuss-4": 39600,
+            "thermal_zone28:gpuss-5": 39600,
+            "thermal_zone29:gpuss-6": 38800,
+            "thermal_zone3:cpu-0-1-0": 41700,
+            "thermal_zone30:gpuss-7": 39200,
+            "thermal_zone39:nsphvx-0": 39300,
+            "thermal_zone4:cpu-0-1-1": 42400,
+            "thermal_zone40:nsphvx-1": 39300,
+            "thermal_zone41:nsphvx-2": 39300,
+            "thermal_zone42:nsphmx-0": 39300,
+            "thermal_zone43:nsphmx-1": 39000,
+            "thermal_zone44:nsphmx-2": 40100,
+            "thermal_zone45:nsphmx-3": 39300,
+            "thermal_zone46:ddr": 39700,
+            "thermal_zone5:cpu-0-2-0": 41700,
+            "thermal_zone6:cpu-0-2-1": 41300,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 41700,
+            "thermal_zone8:cpu-0-3-1": 40900,
+            "thermal_zone9:cpu-0-4-0": 41300
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2785888
+        }
+      ],
+      "elapsed_ns": 309090468,
+      "work_units": 160000000,
+      "threads": [
+        {
+          "cpu_first": 5,
+          "cpu_last": 5,
+          "checksum_hex": "ff8ef421ad7c6412"
+        },
+        {
+          "cpu_first": 4,
+          "cpu_last": 4,
+          "checksum_hex": "6f273a0be15210dd"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "outer_wall_s": 0.347151,
+      "samples": [
+        {
+          "offset_s": 0.003902,
+          "placement": {
+            "allowed_cpus": "0-1,4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 556800,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 39300,
+            "thermal_zone10:cpu-0-4-1": 39300,
+            "thermal_zone11:cpu-0-5-0": 39000,
+            "thermal_zone12:cpu-0-5-1": 39300,
+            "thermal_zone13:cpuss-0-0": 39300,
+            "thermal_zone14:cpuss-0-1": 39700,
+            "thermal_zone16:cpu-1-0-0": 39000,
+            "thermal_zone17:cpu-1-0-1": 39000,
+            "thermal_zone18:cpu-1-1-0": 39000,
+            "thermal_zone19:cpu-1-1-1": 38200,
+            "thermal_zone2:cpu-0-0-1": 39700,
+            "thermal_zone20:cpuss-1-0": 39000,
+            "thermal_zone21:cpuss-1-1": 39000,
+            "thermal_zone23:gpuss-0": 38000,
+            "thermal_zone24:gpuss-1": 38800,
+            "thermal_zone25:gpuss-2": 38400,
+            "thermal_zone26:gpuss-3": 38400,
+            "thermal_zone27:gpuss-4": 38800,
+            "thermal_zone28:gpuss-5": 39200,
+            "thermal_zone29:gpuss-6": 38800,
+            "thermal_zone3:cpu-0-1-0": 40100,
+            "thermal_zone30:gpuss-7": 38800,
+            "thermal_zone39:nsphvx-0": 39000,
+            "thermal_zone4:cpu-0-1-1": 40100,
+            "thermal_zone40:nsphvx-1": 39000,
+            "thermal_zone41:nsphvx-2": 39300,
+            "thermal_zone42:nsphmx-0": 39300,
+            "thermal_zone43:nsphmx-1": 39000,
+            "thermal_zone44:nsphmx-2": 39700,
+            "thermal_zone45:nsphmx-3": 39000,
+            "thermal_zone46:ddr": 39300,
+            "thermal_zone5:cpu-0-2-0": 40100,
+            "thermal_zone6:cpu-0-2-1": 40100,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 39700,
+            "thermal_zone8:cpu-0-3-1": 39700,
+            "thermal_zone9:cpu-0-4-0": 40500
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2785032
+        },
+        {
+          "offset_s": 0.13539,
+          "placement": {
+            "allowed_cpus": "4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 1555200,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 40500,
+            "thermal_zone10:cpu-0-4-1": 40900,
+            "thermal_zone11:cpu-0-5-0": 40100,
+            "thermal_zone12:cpu-0-5-1": 40900,
+            "thermal_zone13:cpuss-0-0": 40500,
+            "thermal_zone14:cpuss-0-1": 40900,
+            "thermal_zone16:cpu-1-0-0": 39300,
+            "thermal_zone17:cpu-1-0-1": 39000,
+            "thermal_zone18:cpu-1-1-0": 39300,
+            "thermal_zone19:cpu-1-1-1": 39000,
+            "thermal_zone2:cpu-0-0-1": 40900,
+            "thermal_zone20:cpuss-1-0": 39000,
+            "thermal_zone21:cpuss-1-1": 39000,
+            "thermal_zone23:gpuss-0": 38400,
+            "thermal_zone24:gpuss-1": 38400,
+            "thermal_zone25:gpuss-2": 38400,
+            "thermal_zone26:gpuss-3": 38800,
+            "thermal_zone27:gpuss-4": 38800,
+            "thermal_zone28:gpuss-5": 39200,
+            "thermal_zone29:gpuss-6": 38800,
+            "thermal_zone3:cpu-0-1-0": 41300,
+            "thermal_zone30:gpuss-7": 38800,
+            "thermal_zone39:nsphvx-0": 39000,
+            "thermal_zone4:cpu-0-1-1": 41700,
+            "thermal_zone40:nsphvx-1": 39000,
+            "thermal_zone41:nsphvx-2": 39000,
+            "thermal_zone42:nsphmx-0": 39000,
+            "thermal_zone43:nsphmx-1": 38600,
+            "thermal_zone44:nsphmx-2": 39700,
+            "thermal_zone45:nsphmx-3": 39300,
+            "thermal_zone46:ddr": 39300,
+            "thermal_zone5:cpu-0-2-0": 40900,
+            "thermal_zone6:cpu-0-2-1": 40500,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 40500,
+            "thermal_zone8:cpu-0-3-1": 40100,
+            "thermal_zone9:cpu-0-4-0": 40900
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2783268
+        },
+        {
+          "offset_s": 0.257811,
+          "placement": {
+            "allowed_cpus": "4-5",
+            "cgroups": {
+              "cpuset": "/moderate",
+              "cpu": "/background"
+            }
+          },
+          "requested_khz": {
+            "policy0": 1555200,
+            "policy6": 1017600
+          },
+          "thermal_millicelsius": {
+            "thermal_zone1:cpu-0-0-0": 40900,
+            "thermal_zone10:cpu-0-4-1": 40900,
+            "thermal_zone11:cpu-0-5-0": 40100,
+            "thermal_zone12:cpu-0-5-1": 41300,
+            "thermal_zone13:cpuss-0-0": 40900,
+            "thermal_zone14:cpuss-0-1": 40900,
+            "thermal_zone16:cpu-1-0-0": 39300,
+            "thermal_zone17:cpu-1-0-1": 39300,
+            "thermal_zone18:cpu-1-1-0": 39300,
+            "thermal_zone19:cpu-1-1-1": 39000,
+            "thermal_zone2:cpu-0-0-1": 42000,
+            "thermal_zone20:cpuss-1-0": 39000,
+            "thermal_zone21:cpuss-1-1": 39300,
+            "thermal_zone23:gpuss-0": 38400,
+            "thermal_zone24:gpuss-1": 38400,
+            "thermal_zone25:gpuss-2": 38400,
+            "thermal_zone26:gpuss-3": 38400,
+            "thermal_zone27:gpuss-4": 39200,
+            "thermal_zone28:gpuss-5": 39200,
+            "thermal_zone29:gpuss-6": 38800,
+            "thermal_zone3:cpu-0-1-0": 40900,
+            "thermal_zone30:gpuss-7": 38800,
+            "thermal_zone39:nsphvx-0": 39000,
+            "thermal_zone4:cpu-0-1-1": 41700,
+            "thermal_zone40:nsphvx-1": 39000,
+            "thermal_zone41:nsphvx-2": 39000,
+            "thermal_zone42:nsphmx-0": 39300,
+            "thermal_zone43:nsphmx-1": 38600,
+            "thermal_zone44:nsphmx-2": 39700,
+            "thermal_zone45:nsphmx-3": 39300,
+            "thermal_zone46:ddr": 39300,
+            "thermal_zone5:cpu-0-2-0": 41300,
+            "thermal_zone6:cpu-0-2-1": 40900,
+            "thermal_zone60:battery": 31600,
+            "thermal_zone7:cpu-0-3-0": 40500,
+            "thermal_zone8:cpu-0-3-1": 40100,
+            "thermal_zone9:cpu-0-4-0": 41300
+          },
+          "battery_tenths_c": null,
+          "mem_available_kib": 2782748
+        }
+      ],
+      "elapsed_ns": 302931511,
+      "work_units": 160000000,
+      "threads": [
+        {
+          "cpu_first": 5,
+          "cpu_last": 5,
+          "checksum_hex": "ff8ef421ad7c6412"
+        },
+        {
+          "cpu_first": 4,
+          "cpu_last": 4,
+          "checksum_hex": "6f273a0be15210dd"
+        }
+      ]
+    }
+  ]
+}
