@@ -1,0 +1,25 @@
+name: Experiment or replication
+description: Report a benchmark, independent check, or contradictory result.
+title: "[Experiment] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question and measured outcome
+      description: Give the units, evidence class, and what the result establishes.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Device, toolchain and workload
+      description: Include device SKU, firmware, backend, build and input identity, placement, and conditions.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproduction and evidence
+      description: Give commands, controls, safe result links, observed variation and missing fields. Review all attachments for sensitive data.
+    validations:
+      required: true
