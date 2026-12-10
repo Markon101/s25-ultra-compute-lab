@@ -54,7 +54,8 @@ The copy arms differ in work and layout. The rates describe these CPU loops, wit
 | MOSS, live AAudio, diarization, Qwen3-TTS, Mimi, vocoders and Bark | [Speech and neural audio](docs/speech.md) |
 | Stable Diffusion, SDXL and FLUX.2 klein | [Diffusion](docs/diffusion.md) |
 | llama.cpp, local/cloud agents and development workflows | [Agents and local LLMs](docs/agents-and-llms.md) |
-| OpenCL rendering, FFmpeg and training | [Graphics and training](docs/graphics-and-training.md) |
+| OpenCL on Adreno, TITAN and audio pipelines | [Termux and Adreno](docs/opencl/termux-adreno.md) · [TITAN Image](docs/opencl/titan-image.md) · [Audio case studies](docs/opencl/audio.md) |
+| Rendering, FFmpeg and on-device training | [Graphics and training](docs/graphics-and-training.md) |
 | Networking, remote links and randomness experiments | [Networking and entropy](docs/networking-and-entropy.md) |
 | Failed and unresolved experiments | [Negative results](docs/negative-results.md) |
 | Evidence standards, archive coverage and future work | [Methods](docs/methodology.md) · [Provenance](docs/provenance.md) · [Publication audit](docs/publication.md) · [Roadmap](docs/roadmap.md) · [FAQ and glossary](docs/reference.md) |

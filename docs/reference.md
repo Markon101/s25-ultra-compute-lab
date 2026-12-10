@@ -33,3 +33,5 @@
 | Oryon | Qualcomm CPU architecture family |
 | QAIRT / QNN | Qualcomm AI Runtime SDK and its AI Engine Direct graph/runtime interface and tooling |
 | RTF | Wall time divided by media duration. Throughput in multiples of realtime is its reciprocal. |
+| SVM | OpenCL shared virtual memory. Buffer-sharing and system-wide sharing are distinct capabilities. |
+| VJP | Vector–Jacobian product, used to send a loss gradient back across a compute stage. |

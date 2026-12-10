@@ -1,10 +1,12 @@
 # Graphics, multimedia and on-device training
 
+See the [Adreno runtime guide](opencl/termux-adreno.md) and [OpenCL audio case studies](opencl/audio.md) for loader and profiling details.
+
 | Recovered experiment | Finding and scope |
 |---|---|
 | Synth Video velocity grid | Historical Adreno run compared a 64×56 grid after 75 dispatches. Peak velocity difference from CPU was `2.03e-6`. GPU evaluation fed CPU particles, accumulation and FFmpeg. Transfer details and timings must be measured before claiming a faster encoded pipeline. |
 | Synth Video Hyperspace | A GPU work item shaded and composited one pixel. Tests across odd-sized frames and several dimension/depth combinations reached at most one RGB code value error. A packed 4K RGB24 frame is approximately 24 MiB readback per full frame. That is derived from dimensions, independent of driver traffic. |
-| TITAN Image renderer | The historical full-core OpenCL renderer used contiguous pixel-major storage and a vector–Jacobian product to accelerate the training step. CPU parity checks covered tensor/layout and gradient paths. The public TITAN repository provides project context. [TITAN Image](https://github.com/Markon101/titan_image_ecosystem) |
+| TITAN Image renderer | Phase 3B moved renderer forward/backward into OpenCL during full-core training windows. The renderer's vector–Jacobian product seeded CPU/Candle recurrent backward. Historical parity covers the training boundary. Earlier component timings preceded this integration. [TITAN Image deep dive](opencl/titan-image.md) |
 | Audio mastering | Historical OpenCL checks used persistent buffers, in-order queues and event profiling for transfer and kernel time. Use matched listening controls alongside numerical metrics when changing the signal path. [RoachAudioMasterer](https://github.com/Markon101/RoachAudioMasterer) |
 | FERAL training | Adreno performed resident FP32 packing, forward and backward operations, clipping and Adam. CPU/GPU maximum forward, gradient and parameter differences were `5.07e-7`, `2.98e-7`, and `3.62e-7` on the cited check. Device resume and CPU continuation were exercised. [FERAL OpenCL training](https://github.com/Markon101/feral/blob/main/reports/OPENCL_TRAINING.md) |
 

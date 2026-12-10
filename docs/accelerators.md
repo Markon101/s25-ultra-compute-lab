@@ -1,5 +1,7 @@
 # Adreno, Hexagon, QNN and workload placement
 
+The [OpenCL guide](opencl/termux-adreno.md) covers the vendor and ICD paths, Adreno memory capabilities and event versus wall-time profiling. See [TITAN Image](opencl/titan-image.md) and the [audio case studies](opencl/audio.md) for workload-level results.
+
 For the phone-built ggml path, follow [Hexagon v79 with QEMU user mode](hexagon/build-on-phone.md). The [MOSS](hexagon/moss.md) and [Qwen3-TTS](hexagon/qwen3-tts.md) implementation notes trace graph placement, memory ownership, optimizations and correctness controls.
 
 ## Three separate paths
