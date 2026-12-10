@@ -1,6 +1,16 @@
 # QNN diffusion, SDXL and FLUX.2 klein
 
-The archive contains diffusion-related references and separate renderer/training work. This initial repository has no reproducible S25 Ultra QNN execution record for SDXL or FLUX.2 klein. Qualcomm publishes optimized Stable Diffusion examples that can serve as a smaller control. Use the model card's actual device, graph and backend when comparing Qualcomm profiling with a local Termux run. [Qualcomm AI Hub Models](https://github.com/qualcomm/ai-hub-models) · [Qualcomm Stable Diffusion v1.5](https://huggingface.co/qualcomm/Stable-Diffusion-v1.5)
+The second excavation recovered the **Nightmare Mobile Android APK and saved exports**. Those artifacts materially strengthen the local execution record and leave the reported duration and runtime graph placement unresolved.
+
+| Evidence | Recovered fact | Limit |
+|---|---|---|
+| Nightmare Mobile v1.6.281 APK | The 29,444,838-byte local APK's SHA-256 exactly matched the public release asset. Archive entries include an ARM64 QNN bridge, the native Stable Diffusion engine, and a Hexagon v79 ggml DSP skeleton. | Bundled libraries establish available paths for that release. They do not associate a saved image with an executed graph, exact runtime version, or performance result. |
+| FLUX.2 klein exports | The reviewed DCIM PNGs included **34** tagged klein 4B and **10** tagged klein 9B. The export labels say HTP and include 4–8 steps across the recovered dimensions. PNG chunks carried no text timing fields in this subset. | Export labels are historical artifact evidence. The 9B set includes a derivative-labelled variant. Exact weight quantization, runtime partition, elapsed seconds and cold/warm state were unavailable. |
+| SDXL exports | Two SDXL-labelled 1024×1024 JPEGs were found. The inspected JPEG metadata provided no usable timing. | These do not corroborate the reported 1024×768 timed run. |
+| Reported timings | **SDXL 1024×768 in 30–46 s** and **FLUX.2 klein 9B Q4 in about 120 s** are retained as historical operator reports. | Reviewed APKs, exports and accessible sessions did not yield a paired run log with these durations, settings and graph placement. App-private sandbox data was inaccessible from this Termux session. |
+
+Nightmare's published build guide distinguishes its QNN/MNN Stable Diffusion engine from its Hexagon DiT engine for FLUX.2. Treat the older APK's QNN bridge and v79 skeleton as distinct evidence. The presence of QNN alone does not establish that the FLUX transformer used QNN. Other apps and app versions can partition text encode, denoise and VAE decode differently. Qualcomm's Stable Diffusion examples remain a practical small QNN control. [Nightmare release v1.6.281](https://github.com/AbrahamPaulJ/nightmare-mobile/releases/tag/v1.6.281) · [Nightmare engine architecture](https://github.com/AbrahamPaulJ/nightmare-mobile/blob/main/docs/BUILDING.md) · [Qualcomm AI Hub Models](https://github.com/qualcomm/ai-hub-models) · [Sanitized artifact inventory](../results/recovered-v0.2.json)
+
 
 | Model | Why test it | What to pin |
 |---|---|---|
