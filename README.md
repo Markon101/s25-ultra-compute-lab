@@ -25,7 +25,7 @@ For ARM64 Android Vulkan and OpenCL loader checks, use the [graphics and native 
 |---|---|
 | Oryon CPU | Six CPUs in the 3.5328 GHz policy and two in the 4.4736 GHz policy. The lab shell had a smaller allowed mask during the runs. |
 | Adreno GPU | The Android system Vulkan loader enumerated **Adreno 830, Vulkan 1.3.284**. Default Termux Vulkan enumeration selected llvmpipe. The vendor OpenCL path ran a 1,024-element GPU kernel with exact CPU parity. |
-| Hexagon HTP | Earlier MOSS and Qwen3-TTS runs demonstrated selective acceleration through ggml/FastRPC. This release's QAIRT/QNN tool reports SDK file presence; it did not execute QNN. |
+| Hexagon HTP | Earlier MOSS and Qwen3-TTS runs demonstrated selective acceleration through ggml/FastRPC. The QAIRT/QNN example checks SDK file presence. QNN execution remains unverified. |
 | Android | Android 17 / SDK 37, firmware S938USQSEDZL3, Linux 6.6.127. These findings describe the tested handset and software state. |
 
 [Hardware and telemetry](docs/hardware.md) · [Accelerators](docs/accelerators.md) · [Raw device and GPU inventory](results/sm-s938u-opencl-smoke.json)
@@ -56,7 +56,7 @@ The copy arms differ in work and layout. The rates describe these CPU loops, wit
 | OpenCL rendering, FFmpeg and training | [Graphics and training](docs/graphics-and-training.md) |
 | Networking, remote links and randomness experiments | [Networking and entropy](docs/networking-and-entropy.md) |
 | Failed and unresolved experiments | [Negative results](docs/negative-results.md) |
-| Evidence standards, archive coverage and future work | [Methods](docs/methodology.md) · [Provenance](docs/provenance.md) · [Roadmap](docs/roadmap.md) · [FAQ and glossary](docs/reference.md) |
+| Evidence standards, archive coverage and future work | [Methods](docs/methodology.md) · [Provenance](docs/provenance.md) · [Publication audit](docs/publication.md) · [Roadmap](docs/roadmap.md) · [FAQ and glossary](docs/reference.md) |
 
 ## Contribute a finding
 

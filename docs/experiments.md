@@ -15,7 +15,7 @@ python tools/report.py runs/copy.json runs/chase.json runs/compute.json
 make test
 ```
 
-Install `vulkan-headers` if the optional system-loader example cannot find `vulkan/vulkan.h`. Install accessible Termux packages providing `vulkaninfo` and `clinfo` to reproduce the other loader probes. The tests discover their presence and report the outcome.
+Install `vulkan-headers` if the optional system-loader example cannot find `vulkan/vulkan.h`. Install `vulkan-tools` and `clinfo` to reproduce the other loader probes. The tests discover their presence and report the outcome.
 
 ```sh
 make build/vulkan-device
@@ -49,4 +49,4 @@ The first sample can catch the launcher before affinity is applied. The 32 KiB c
 
 The copy two-worker arm changes per-worker buffer size and transfers twice the aggregate payload. It is a comparison between two memcpy configurations. The fixed-total-work compute comparison also cannot establish linear scaling from two adjacent background runs with scheduler and DVFS variation. For causal scaling hold the workload constant and alternate the order over independent repetitions. See [research methods](methodology.md).
 
-With OpenCL headers and a linkable OpenCL loader installed, build the optional dispatch check using `make build/opencl-smoke`. The same `detect --graphics --vendor-opencl` invocation runs this example if the binary exists. The launch record includes exact parity for 1,024 integers on the physical Adreno. [OpenCL dispatch record](../results/sm-s938u-opencl-smoke.json)
+With the Termux `opencl-headers` and `ocl-icd` packages installed, build the optional dispatch check using `make build/opencl-smoke`. The same `detect --graphics --vendor-opencl` invocation runs this example if the binary exists. The launch record includes exact parity for 1,024 integers on the physical Adreno. [OpenCL dispatch record](../results/sm-s938u-opencl-smoke.json)

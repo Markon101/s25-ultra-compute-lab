@@ -63,9 +63,12 @@ def main():
             sys.exit(f"{path.name}: {error}")
     if not records:
         sys.exit("native benchmark records missing")
-    rendered = subprocess.check_output([sys.executable, str(ROOT / "tools/report.py"), *records], text=True)
-    if rendered != (ROOT / "results/SUMMARY.md").read_text():
-        sys.exit("results/SUMMARY.md is stale, regenerate with tools/report.py")
+    report = str(ROOT / "tools/report.py")
+    for style, name in (("markdown", "SUMMARY.md"), ("csv", "summary.csv")):
+        rendered = subprocess.check_output(
+            [sys.executable, report, "--format", style, *records], text=True)
+        if rendered != (ROOT / "results" / name).read_text():
+            sys.exit(f"results/{name} is stale, regenerate with tools/report.py")
     for path in ROOT.rglob("*.md"):
         relative = path.relative_to(ROOT)
         if relative.parts[0] in {"runs", "build", ".git"}:

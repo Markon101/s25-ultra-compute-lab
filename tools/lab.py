@@ -88,7 +88,8 @@ def thermal_zones():
     for path in sorted(THERMAL.glob("thermal_zone[0-9]*")):
         name = read(path / "type")
         value = integer(path / "temp")
-        if name and name.startswith(("cpu", "gpu", "nsp", "ddr", "battery", "skin")) and value is not None and -40000 <= value <= 160000:
+        if (name and name.startswith(("cpu", "gpu", "nsp", "ddr", "battery", "skin"))
+                and value is not None and -40000 <= value <= 160000):
             result[f"{path.name}:{name}"] = value
     return result
 
