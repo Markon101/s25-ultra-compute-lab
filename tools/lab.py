@@ -170,6 +170,57 @@ def qnn():
             "execution_tested": False}
 
 
+def parse_stat(raw):
+    """Read public numeric fields while discarding the possibly private comm."""
+    if raw is None:
+        return None
+    _, separator, suffix = raw.rpartition(")")
+    fields = suffix.split()
+    if not separator or len(fields) < 37:
+        return None
+    try:
+        return {"cpu_user_ticks": int(fields[11]), "cpu_system_ticks": int(fields[12]),
+                "start_ticks": int(fields[19]), "last_cpu": int(fields[36])}
+    except ValueError:
+        return None
+
+
+def observe(args):
+    start = time.monotonic()
+    samples = []
+    identity = None
+    termination = "complete"
+    for index in range(args.samples):
+        reading = parse_stat(read(f"/proc/{args.pid}/stat"))
+        if reading is None:
+            termination = "disappeared_or_unreadable"
+            break
+        if identity is None:
+            identity = reading["start_ticks"]
+        elif reading["start_ticks"] != identity:
+            termination = "pid_reused"
+            break
+        status = read(f"/proc/{args.pid}/status") or ""
+        rss = re.search(r"^VmRSS:\s*(\d+)", status, re.M)
+        current = sample(args.pid, start)
+        after = parse_stat(read(f"/proc/{args.pid}/stat"))
+        if after is None or after["start_ticks"] != identity:
+            termination = "disappeared_or_unreadable" if after is None else "pid_reused"
+            break
+        current["process"] = {
+            "cpu_user_ticks": reading["cpu_user_ticks"],
+            "cpu_system_ticks": reading["cpu_system_ticks"],
+            "last_cpu": reading["last_cpu"],
+            "rss_kib": int(rss[1]) if rss else None,
+        }
+        samples.append(current)
+        if index + 1 < args.samples:
+            time.sleep(args.interval)
+    return {"recorded_utc": timestamp(), "device": device(),
+            "ticks_per_second": os.sysconf("SC_CLK_TCK"), "interval_s": args.interval,
+            "termination": termination, "samples": samples}
+
+
 def bounded(low, high):
     def parse(value):
         result = int(value)
@@ -239,6 +290,10 @@ def main():
     detect = sub.add_parser("detect", help="inventory device, visible sensors and SDK files")
     detect.add_argument("--graphics", action="store_true", help="run Vulkan and OpenCL enumerators")
     detect.add_argument("--vendor-opencl", action="store_true", help="also try Android vendor library paths")
+    watch = sub.add_parser("observe", help="sample an existing process without controlling it")
+    watch.add_argument("pid", type=bounded(1, 4_194_304))
+    watch.add_argument("--samples", type=bounded(1, 30), default=5)
+    watch.add_argument("--interval", type=bounded(1, 3), default=1)
     bench = sub.add_parser("bench", help="run repeated native trials with child telemetry")
     bench.add_argument("mode", choices=("copy", "chase", "compute"))
     bench.add_argument("--binary", type=Path, default=ROOT / "build/microbench")
@@ -263,6 +318,8 @@ def main():
                       "host": sample(os.getpid(), time.monotonic()), "qnn": qnn()}
             if args.graphics or args.vendor_opencl:
                 result["graphics"] = graphics(args.vendor_opencl)
+        elif args.action == "observe":
+            result = observe(args)
         else:
             result = benchmark(args)
         rendered = json.dumps(result, indent=2, allow_nan=False) + "\n"

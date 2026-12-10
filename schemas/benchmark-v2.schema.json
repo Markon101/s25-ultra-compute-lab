@@ -1,0 +1,393 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "evidence": {
+      "enum": [
+        "verified_measurement",
+        "historical_observation"
+      ]
+    },
+    "platform": {
+      "type": "object",
+      "properties": {
+        "platform_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "driver": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "execution": {
+          "enum": [
+            "physical",
+            "software"
+          ]
+        }
+      },
+      "required": [
+        "platform_id",
+        "device",
+        "architecture",
+        "os",
+        "driver",
+        "execution"
+      ],
+      "additionalProperties": false
+    },
+    "backend": {
+      "type": "object",
+      "properties": {
+        "api": {
+          "type": "string",
+          "minLength": 1
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolchain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flags": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "api",
+        "device",
+        "revision",
+        "toolchain",
+        "flags"
+      ],
+      "additionalProperties": false
+    },
+    "workload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "algorithm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "precision": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string",
+              "minLength": 1
+            },
+            "weights": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "accumulator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output": {
+              "type": "string",
+              "minLength": 1
+            },
+            "storage": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "input",
+            "weights",
+            "accumulator",
+            "output",
+            "storage"
+          ],
+          "additionalProperties": false
+        },
+        "controls": {
+          "type": "object",
+          "properties": {
+            "input_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parity_gate": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "input_sha256",
+            "reference",
+            "parity_gate"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "algorithm",
+        "shape",
+        "seed",
+        "precision",
+        "controls"
+      ],
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "enum": [
+            "device_event",
+            "submission_wall",
+            "request_wall",
+            "cold_process_wall",
+            "preprocess_wall",
+            "transfer_event",
+            "transfer_wall",
+            "file_read_wall"
+          ]
+        },
+        "clock": {
+          "type": "string",
+          "minLength": 1
+        },
+        "warmup_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "includes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "scope",
+        "clock",
+        "warmup_count",
+        "includes"
+      ],
+      "additionalProperties": false
+    },
+    "work": {
+      "type": "object",
+      "properties": {
+        "operations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operation_unit": {
+          "enum": [
+            "none",
+            "fp_ops_fma2",
+            "integer_ops",
+            "instructions",
+            "tokens",
+            "images",
+            "audio_frames"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byte_boundary": {
+          "enum": [
+            "none",
+            "payload",
+            "logical_read_write",
+            "api_transfer",
+            "hardware_dram"
+          ]
+        },
+        "accounting": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operations",
+        "operation_unit",
+        "bytes",
+        "byte_boundary",
+        "accounting"
+      ],
+      "additionalProperties": false
+    },
+    "conditions": {
+      "type": "object",
+      "properties": {
+        "placement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cooling": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "power": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "concurrency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ambient_c": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "placement",
+        "cooling",
+        "power",
+        "concurrency",
+        "ambient_c"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_ids",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "trials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "valid",
+              "failed",
+              "invalid"
+            ]
+          },
+          "duration_ns": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "duration_ns",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "evidence",
+    "platform",
+    "backend",
+    "workload",
+    "timing",
+    "work",
+    "conditions",
+    "provenance",
+    "trials"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cross-platform compute lab result, revision 2"
+}
