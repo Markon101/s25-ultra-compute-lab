@@ -32,3 +32,5 @@ Start with a CPU reference and deterministic input. Time warm compute, cold setu
 5. Use profiler counters with their defined scopes. QNN per-op cycles, ggml host timings, DSP work and end-to-end latencies answer different questions.
 
 For QNN conversion, pin source graph/exporter versions, input layout and static shape ranges, calibration corpus rights and representative activations. Build the smallest candidate subgraph first. Record rejection messages and CPU fallback. For GGUF, pin architecture, tensor names and shapes, tokenizer and quantization layout along with hashes. A model filename alone is weak evidence of compatibility.
+
+The optional native OpenCL example went through GPU selection, runtime kernel compilation, upload, dispatch and blocking readback. All **1,024** unsigned integer results matched the CPU identity check on Adreno 830. Use `make build/opencl-smoke` and run the vendor OpenCL inventory again to exercise it. This is a smoke test with explicit GPU selection. [Physical dispatch record](../results/sm-s938u-opencl-smoke.json)
