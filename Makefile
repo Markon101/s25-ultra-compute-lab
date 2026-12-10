@@ -15,3 +15,7 @@ test: build/microbench
 build/vulkan-device: examples/vulkan_device.c
 	mkdir -p build
 	$(CC) $(CFLAGS) $< -ldl -o $@
+
+build/opencl-smoke: examples/opencl_smoke.c
+	mkdir -p build
+	$(CC) $(CFLAGS) $< -lOpenCL -o $@

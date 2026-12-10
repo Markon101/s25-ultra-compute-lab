@@ -141,6 +141,11 @@ def graphics(vendor_opencl):
         env = vendor_opencl_env()
         result["vendor_opencl"] = (opencl_devices(command("clinfo", "-l", env=env))
                                    if env is not None else {"status": "unavailable", "devices": []})
+        smoke_binary = ROOT / "build/opencl-smoke"
+        if env is not None and smoke_binary.is_file():
+            smoke = command(str(smoke_binary), env=env)
+            result["vendor_opencl_smoke"] = {
+                "status": smoke["status"], "output": smoke["stdout"].splitlines()}
     return result
 
 
