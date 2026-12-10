@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite this repository and the specific dataset, source commit, or experiment used."
+title: "S25 Ultra Compute Lab"
+type: software
+version: "0.2.0"
+date-released: 2026-12-10
+authors:
+  - name: "S25 Ultra Compute Lab contributors"
+repository-code: "https://github.com/Markon101/s25-ultra-compute-lab"
+url: "https://github.com/Markon101/s25-ultra-compute-lab"
+license: MIT
+keywords:
+  - Samsung Galaxy S25 Ultra
+  - Snapdragon 8 Elite
+  - Termux
+  - OpenCL
+  - Vulkan
+  - Hexagon
+  - reproducible research

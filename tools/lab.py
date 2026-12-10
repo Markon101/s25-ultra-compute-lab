@@ -22,7 +22,7 @@ KNOWN_GROUPS = {"/", "/top-app", "/foreground", "/background", "/moderate",
 
 def read(path):
     try:
-        return Path(path).read_text().strip()
+        return Path(path).read_text(errors="replace").strip()
     except OSError:
         return None
 

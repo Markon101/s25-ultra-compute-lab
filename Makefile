@@ -45,3 +45,9 @@ build/htp-matvec: examples/htp_matvec.c
 build/arm-chains: examples/arm_chains.c
 	mkdir -p build
 	$(CC) $(CFLAGS) $< -o $@
+
+.PHONY: check
+check:
+	python -m unittest discover -s tests -p test_research.py
+	python tools/validate.py
+	python examples/mmap_check.py

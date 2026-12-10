@@ -1,5 +1,7 @@
 # Development agents and local language models
 
+See [workstation measurements](workstation.md) for concurrent work controls and passive process observation.
+
 ## Phone as a workstation
 
 Termux can be the interactive control plane for native builds, lightweight checks, Git and cloud-backed agents. This launch was edited, built, measured and published from Termux. Codex, Hermes and Antigravity were present on PATH. Older local sessions and install state make Gemini another historical workflow, though the `gemini` executable was absent from this run's PATH. The desktop Gemini CLI requirements and Hermes's Termux instructions come from their maintainers and may evolve. Presence checks establish which executables were installed. Per-client task success and concurrency costs require their own tests. [Codex Termux package](https://github.com/termux/termux-packages/blob/master/packages/codex/build.sh) · [Gemini CLI installation](https://github.com/google-gemini/gemini-cli/blob/main/docs/get-started/installation.mdx) · [Hermes on Termux](https://hermesagent.com/docs/getting-started/termux)

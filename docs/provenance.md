@@ -19,6 +19,11 @@ A performance or placement claim should link to a local result, a stable public 
 | LLM-001 | Public orchestration docs plus recovered local placement and memory-limit observations. [Dialogue Chamber](https://github.com/Markon101/dialogue-chamber) |
 | NET-001 | Historical location-bearing network experiment and entropy/verification code. [Technical summary](networking-and-entropy.md) |
 | LEADS-001 | Keyword and file metadata across agent archives, shared downloads and local model/project trees. Bark, SDXL and klein leads lacked a publishable end-to-end handset benchmark. [Bark](speech.md) · [Diffusion](diffusion.md) |
+| ASR-002 | Recovered CPU CLI timing output, local Bark GGUF header and installed Android app split. Private inputs and log contents remain with their owner. [Findings](bark3-asr.md) |
+| DIFF-002 | SHA-256 verification of the Nightmare APK and a sanitized inspection of labelled app exports. Runtime settings and elapsed times were unavailable. [Findings](diffusion.md) |
+| ORYON-002 | Read-only cache discovery and untimed instruction-chain correctness on the phone. [Oryon methods](oryon.md) · [Qualification inventory](../results/qualification-v0.2.json) |
+
+The second cycle's [source registry](sources-v0.2.json) and [sanitized observations](../results/recovered-v0.2.json) provide machine-readable receipts. Version freezes and remaining gaps are recorded in [v0.2.0](releases/v0.2.0.md).
 
 ## Audit coverage
 

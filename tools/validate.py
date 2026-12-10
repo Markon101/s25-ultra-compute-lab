@@ -8,6 +8,8 @@ import subprocess
 import sys
 from urllib.parse import unquote
 
+from compare import contract, trial_values
+
 ROOT = Path(__file__).resolve().parents[1]
 MARKDOWN_LINK = re.compile(r"!?\[[^\]\n]*\]\(([^\s)]+)\)")
 
@@ -51,12 +53,30 @@ def check_trial_record(path):
 def main():
     paths = sorted((ROOT / "results").glob("*.json"))
     records = []
+    source_rows = json.loads((ROOT / "docs/sources-v0.2.json").read_text())["sources"]
+    source_ids = {row["id"] for row in source_rows}
+    if len(source_ids) != len(source_rows):
+        sys.exit("duplicate citation source IDs")
     for path in paths:
         try:
             data = json.loads(path.read_text())
-            if "schema_version" in data:
+            if data.get("schema_version") == 1:
                 check_trial_record(path)
                 records.append(path)
+            elif data.get("schema_version") == 2:
+                contract(data)
+                trial_values(data, require_valid=False)
+            elif data.get("record_kind") == "untimed correctness inventory":
+                if not data["checks"] or any(not row["outcome"] for row in data["checks"]):
+                    raise ValueError("missing untimed check outcomes")
+            elif data.get("record_kind") == "sanitized historical evidence inventory":
+                for name in ("asr", "diffusion"):
+                    if data[name]["provenance_id"] not in source_ids:
+                        raise ValueError(f"unknown provenance ID in {name}")
+                for row in data["asr"]["cli_processing_rows"]:
+                    rate = row["audio_s"] * 1000 / row["processing_ms"]
+                    if round(rate) != row["printed_times_realtime"]:
+                        raise ValueError("ASR historical timer ratio is inconsistent")
             elif not {"host", "device", "qnn", "recorded_utc"} <= data.keys():
                 raise ValueError("invalid capability record")
         except (TypeError, KeyError, ValueError) as error:

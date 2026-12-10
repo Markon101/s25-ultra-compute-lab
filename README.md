@@ -10,11 +10,9 @@ Run this in Termux, in app-private storage. The CPU examples use Clang and Pytho
 pkg install git clang make python
 git clone https://github.com/Markon101/s25-ultra-compute-lab
 cd s25-ultra-compute-lab
-make test
+make check
 mkdir -p runs
 python tools/lab.py --output runs/host.json detect
-python tools/lab.py --output runs/copy.json bench copy --kib 32768 --iterations 96
-python tools/report.py runs/copy.json
 ```
 
 For ARM64 Android Vulkan and OpenCL loader checks, use the [graphics and native examples](docs/experiments.md). To reproduce the published measurements, use the same firmware, working sets, CPU masks and observed placement where possible.
@@ -47,22 +45,27 @@ The copy arms differ in work and layout. The rates describe these CPU loops, wit
 
 | Topic | Start here |
 |---|---|
-| CPU topology, clocks, memory, thermals and battery | [Hardware](docs/hardware.md) |
+| CPU topology, clocks, memory, thermals and battery | [Hardware](docs/hardware.md) · [Oryon instruction and cache research](docs/oryon.md) |
+| CPU, GPU and DSP measurement boundaries | [Roofline](docs/roofline.md) · [Pascal comparison contract](docs/comparison.md) |
+| Standalone Vulkan, OpenCL and HTP checks | [Accelerator examples](docs/accelerator-examples.md) · [Compatibility](docs/compatibility.md) |
 | Native development, Bionic, toolchains, process policy and remote work | [Android and Termux](docs/termux.md) |
 | GPU compute, QNN/QAIRT, FastRPC, HTP and mixed backends | [Accelerators](docs/accelerators.md) |
 | On-phone QEMU toolchain, Hexagon v79 builds and speech optimizations | [Build and runtime handoff](docs/hexagon/build-on-phone.md) · [MOSS](docs/hexagon/moss.md) · [Qwen3-TTS](docs/hexagon/qwen3-tts.md) |
-| MOSS, live AAudio, diarization, Qwen3-TTS, Mimi, vocoders and Bark | [Speech and neural audio](docs/speech.md) |
+| MOSS, live AAudio, diarization, Qwen3-TTS, Mimi, vocoders and Bark3 ASR | [Speech and neural audio](docs/speech.md) · [Bark3 investigation](docs/bark3-asr.md) |
+| Android audio capture, microphone routes, storage and mmap | [Audio and I/O](docs/android-audio-and-io.md) |
 | Stable Diffusion, SDXL and FLUX.2 klein | [Diffusion](docs/diffusion.md) |
-| llama.cpp, local/cloud agents and development workflows | [Agents and local LLMs](docs/agents-and-llms.md) |
+| llama.cpp, local/cloud agents and development workflows | [Agents and local LLMs](docs/agents-and-llms.md) · [Workstation experiments](docs/workstation.md) |
 | OpenCL on Adreno, TITAN and audio pipelines | [Termux and Adreno](docs/opencl/termux-adreno.md) · [TITAN Image](docs/opencl/titan-image.md) · [Audio case studies](docs/opencl/audio.md) |
 | Rendering, FFmpeg and on-device training | [Graphics and training](docs/graphics-and-training.md) |
 | Networking, remote links and randomness experiments | [Networking and entropy](docs/networking-and-entropy.md) |
 | Failed and unresolved experiments | [Negative results](docs/negative-results.md) |
 | Evidence standards, archive coverage and future work | [Methods](docs/methodology.md) · [Provenance](docs/provenance.md) · [Publication audit](docs/publication.md) · [Roadmap](docs/roadmap.md) · [FAQ and glossary](docs/reference.md) |
 
+See the [v0.2.0 research snapshot](docs/releases/v0.2.0.md), [machine-readable citation metadata](CITATION.cff), and [historical evidence inventory](results/recovered-v0.2.json).
+
 ## Contribute a finding
 
-Run a targeted control, preserve the raw evidence, and submit the technical lesson with its scope. The [contribution guide](CONTRIBUTING.md) covers evidence and private-source handling. Start from an [experiment report](templates/experiment.md), [discovery submission](templates/discovery.md), or [negative result](templates/negative-result.md). Native benchmark records have a [JSON Schema](schemas/benchmark-v1.schema.json).
+Run a targeted control, preserve the raw evidence, and submit the technical lesson with its scope. The [contribution guide](CONTRIBUTING.md) covers evidence and private-source handling. Start from an [experiment report](templates/experiment.md), [discovery submission](templates/discovery.md), or [negative result](templates/negative-result.md). Use the [v2 comparison contract](docs/comparison.md) for cross-platform trials. Initial native records retain their [v1 JSON Schema](schemas/benchmark-v1.schema.json).
 
 ## Related public work
 

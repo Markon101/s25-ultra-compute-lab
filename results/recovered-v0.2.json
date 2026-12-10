@@ -10,7 +10,10 @@
       "file_format_version": 3,
       "bytes": 739508480,
       "tensor_count": 697,
-      "checkpoint_variant": null
+      "checkpoint_variant": "Standard-labelled community conversion",
+      "sha256": "4090b9da6987e5e01b5bbdb748dd7e8f075ca801e11df995979219bd90b9c4b7",
+      "matches_standard_gguf_public_digest": true,
+      "matches_pro_gguf_public_digest": false
     },
     "android_package": {
       "package": "dev.notune.transcribe",
@@ -19,13 +22,37 @@
     },
     "cli_backend": "CPU",
     "cli_processing_rows": [
-      {"audio_s": 11.000, "processing_ms": 1853.4, "printed_times_realtime": 6},
-      {"audio_s": 10.560, "processing_ms": 2904.0, "printed_times_realtime": 4},
-      {"audio_s": 13.468, "processing_ms": 1090.3, "printed_times_realtime": 12},
-      {"audio_s": 13.468, "processing_ms": 1020.7, "printed_times_realtime": 13},
-      {"audio_s": 733.59, "processing_ms": 55377.5, "printed_times_realtime": 13}
+      {
+        "audio_s": 11.0,
+        "processing_ms": 1853.4,
+        "printed_times_realtime": 6
+      },
+      {
+        "audio_s": 10.56,
+        "processing_ms": 2904.0,
+        "printed_times_realtime": 4
+      },
+      {
+        "audio_s": 13.468,
+        "processing_ms": 1090.3,
+        "printed_times_realtime": 12
+      },
+      {
+        "audio_s": 13.468,
+        "processing_ms": 1020.7,
+        "printed_times_realtime": 13
+      },
+      {
+        "audio_s": 733.59,
+        "processing_ms": 55377.5,
+        "printed_times_realtime": 13
+      }
     ],
-    "operator_report": {"approx_times_realtime": 16, "reported_cores": 6, "status": "timing and placement unverified"}
+    "operator_report": {
+      "approx_times_realtime": 16,
+      "reported_cores": 6,
+      "status": "timing and placement unverified"
+    }
   },
   "diffusion": {
     "provenance_id": "DIFF-002",
@@ -39,13 +66,58 @@
       "contained_hexagon_v79_skeleton": true
     },
     "artifact_subset": [
-      {"label": "FLUX.2 klein 4B HTP", "format": "PNG", "count": 34, "label_steps": [4, 5, 6, 8], "timing_found": false},
-      {"label": "FLUX.2 klein 9B HTP derivative", "format": "PNG", "count": 10, "label_steps": [6, 8], "timing_found": false},
-      {"label": "SDXL", "format": "JPEG", "count": 2, "decoded_dimensions": [1024, 1024], "timing_found": false}
+      {
+        "label": "FLUX.2 klein 4B HTP",
+        "format": "PNG",
+        "count": 34,
+        "label_steps": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "timing_found": false
+      },
+      {
+        "label": "FLUX.2 klein 9B HTP derivative",
+        "format": "PNG",
+        "count": 10,
+        "label_steps": [
+          6,
+          8
+        ],
+        "timing_found": false
+      },
+      {
+        "label": "SDXL",
+        "format": "JPEG",
+        "count": 2,
+        "decoded_dimensions": [
+          1024,
+          1024
+        ],
+        "timing_found": false
+      }
     ],
     "operator_reports": [
-      {"model": "SDXL", "reported_dimensions": [1024, 768], "reported_seconds_range": [30, 46], "status": "unverified"},
-      {"model": "FLUX.2 klein 9B", "reported_quantization": "Q4", "reported_approx_seconds": 120, "status": "unverified"}
+      {
+        "model": "SDXL",
+        "reported_dimensions": [
+          1024,
+          768
+        ],
+        "reported_seconds_range": [
+          30,
+          46
+        ],
+        "status": "unverified"
+      },
+      {
+        "model": "FLUX.2 klein 9B",
+        "reported_quantization": "Q4",
+        "reported_approx_seconds": 120,
+        "status": "unverified"
+      }
     ]
   }
 }

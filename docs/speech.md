@@ -32,6 +32,6 @@ The historical NPU-Max fork separates host text/reference work from speaker enco
 
 ## Underdog Bark 3.0 ASR
 
-The Bark3 Pro work uses Parakeet-based ASR and transcribe.cpp. Recovered CLI logs show approximately 13.25× realtime for one long CPU run. The historical report approaching 16× on six cores remains separately qualified. See model identity, Android offline keyboard evidence, and timing scope in the [Underdog Bark 3.0 investigation](bark3-asr.md).
+The Bark3 Pro work uses Parakeet-based ASR and transcribe.cpp. Recovered CLI logs for the Standard-labelled conversion show approximately 13.25× realtime for one long CPU run. The historical report approaching 16× on six cores remains separately qualified. See model identity, Android offline keyboard evidence, and timing scope in the [Underdog Bark 3.0 investigation](bark3-asr.md).
 
 The published performance notes also report a separate Q4_0 control at 3.05 s versus 4.05 s for an adjacent Q8_0 run on an 11 s fixture, with matched text/speaker labels and timestamp shifts up to 70 ms. An Adreno vocabulary microbenchmark sometimes changed greedy top-token selection, and a full OpenCL run encoded a short fixture but timed out at 50 s before producing a transcript. These findings support preserving the hybrid reference for subsequent comparisons. [Q4 and OpenCL controls](https://github.com/Markon101/moss-transcribe.cpp/blob/2e0909a/docs/PERFORMANCE.md)

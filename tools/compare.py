@@ -23,7 +23,7 @@ def contract(record):
     }
 
 
-def trial_values(record):
+def trial_values(record, require_valid=True):
     accepted = []
     for trial in record["trials"]:
         duration = trial["duration_ns"]
@@ -33,7 +33,7 @@ def trial_values(record):
             accepted.append(duration)
         elif trial["status"] not in {"failed", "invalid"} or not trial["note"]:
             raise ValueError(f"{record['id']}: rejected trial needs a status and reason")
-    if not accepted:
+    if require_valid and not accepted:
         raise ValueError(f"{record['id']}: no accepted trials")
     work = record["work"]
     for key, unit in (("operations", "operation_unit"), ("bytes", "byte_boundary")):

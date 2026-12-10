@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "ASR-002",
+      "class": "historical_observation",
+      "description": "Sanitized transcribe.cpp CPU processing metrics from archived tool output. Local GGUF metadata and installed Android APK split inventory inspected during the second cycle.",
+      "public_references": [
+        "https://huggingface.co/ConwayResearch/Underdog-Bark-3.0-Pro",
+        "https://huggingface.co/joshthomasdev/underdog-bark-3.0-pro-gguf",
+        "https://github.com/notune/android_transcribe_app",
+        "https://github.com/handy-computer/transcribe.cpp/blob/5700f127/examples/cli/asr.cpp",
+        "https://huggingface.co/joshthomasdev/underdog-bark-3.0-gguf"
+      ],
+      "limitations": [
+        "Private source media and logs retained locally",
+        "CLI rows match the Standard-labelled conversion. Separate Pro timing, six-core residence and 16x timing remain unverified."
+      ]
+    },
+    {
+      "id": "DIFF-002",
+      "class": "historical_observation",
+      "description": "Inspected local Nightmare APK and shared-storage saved export metadata. The APK digest matched an identifiable public release asset.",
+      "public_references": [
+        "https://github.com/AbrahamPaulJ/nightmare-mobile/releases/tag/v1.6.281",
+        "https://github.com/AbrahamPaulJ/nightmare-mobile/blob/main/docs/BUILDING.md"
+      ],
+      "limitations": [
+        "Private app data unavailable to Termux",
+        "Reports of 30–46 seconds for SDXL and 120 seconds for klein 9B have no paired timing receipt"
+      ]
+    },
+    {
+      "id": "ORYON-002",
+      "class": "device_inventory",
+      "description": "Read-only sysfs cache topology and compiler target discovery, plus untimed verified instruction results.",
+      "public_references": [
+        "https://docs.kernel.org/arch/arm64/elf_hwcaps.html"
+      ],
+      "limitations": [
+        "Cache sizes were unreadable",
+        "No instruction latency or throughput acquired"
+      ]
+    }
+  ]
+}

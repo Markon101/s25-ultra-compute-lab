@@ -1,6 +1,13 @@
 # SPDX-License-Identifier: MIT
 from copy import deepcopy
+import json
+from pathlib import Path
 import unittest
+
+try:
+    import jsonschema
+except ModuleNotFoundError:
+    jsonschema = None
 
 from tools.compare import summarize
 from tools.lab import parse_stat
@@ -9,15 +16,22 @@ from tools.lab import parse_stat
 def record(id):
     return {
         "schema_version": 2, "id": id, "evidence": "verified_measurement",
-        "platform": {"platform_id": id, "execution": "physical"},
-        "backend": {"api": id, "device": id},
-        "workload": {"id": "fixture", "precision": {"input": "fp32"}},
+        "platform": {"platform_id": id, "execution": "physical", "device": "synthetic test label",
+                     "architecture": "fixture", "os": "fixture", "driver": None},
+        "backend": {"api": id, "device": id, "revision": "fixture",
+                    "toolchain": "fixture", "flags": "fixture"},
+        "workload": {"id": "fixture", "revision": "fixture", "algorithm": "fixture",
+                     "shape": [2, 2], "seed": None,
+                     "precision": {"input": "fp32", "weights": "fp32",
+                                   "accumulator": "fp32", "output": "fp32", "storage": "fp32"},
+                     "controls": {"input_sha256": "0" * 64, "reference": "fixture", "parity_gate": "exact"}},
         "work": {"operations": 20, "operation_unit": "fp_ops_fma2",
-                 "bytes": 32, "byte_boundary": "logical_read_write"},
+                 "bytes": 32, "byte_boundary": "logical_read_write", "accounting": "fixture"},
         "timing": {"scope": "device_event", "clock": "event_ns", "warmup_count": 3,
                    "includes": ["kernel execution"]},
         "conditions": {"placement": None, "cooling": None, "power": None,
                        "concurrency": None, "ambient_c": None},
+        "provenance": {"source_ids": ["fixture"], "note": "Synthetic unit-test input"},
         "trials": [{"status": "valid", "duration_ns": 10, "note": None},
                    {"status": "failed", "duration_ns": None, "note": "Fixture failed"},
                    {"status": "valid", "duration_ns": 30, "note": None}],
@@ -25,6 +39,13 @@ def record(id):
 
 
 class ComparisonTest(unittest.TestCase):
+    @unittest.skipIf(jsonschema is None, "CI supplies the optional jsonschema validator")
+    def test_version_two_schema(self):
+        path = Path(__file__).resolve().parents[1] / "schemas/benchmark-v2.schema.json"
+        schema = json.loads(path.read_text())
+        jsonschema.Draft202012Validator.check_schema(schema)
+        jsonschema.validate(record("synthetic"), schema)
+
     def test_medians_and_failures(self):
         results = summarize([record("control"), record("comparison")])
         self.assertEqual(results[1]["median_ns"], 20)

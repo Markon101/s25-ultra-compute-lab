@@ -6,5 +6,5 @@
 - Treat inaccessible telemetry as unavailable. Keep estimates explicitly scoped. Never backfill missing benchmark parameters from guesses.
 - Preserve failures and prior contradictory results. Use the [negative-result template](templates/negative-result.md) and reproducible controls.
 - Keep local model service ownership explicit. Check memory pressure and thermal headroom. Use bounded examples and checkpoints for longer workloads.
-- Before submitting, run `make test`, inspect the full change, and trace each number to its record. Do not include private transcripts, credentials, host information, SDK libraries or model binaries.
+- Before submitting, run `make check`, inspect the full change, and trace each number to its record. `make test` also exercises timed microbench entry points, so use it when performance collection is in scope. Do not include private transcripts, credentials, host information, SDK libraries or model binaries.
 - Persistent automation, outbound announcements and additional research cycles need an explicit owner request.

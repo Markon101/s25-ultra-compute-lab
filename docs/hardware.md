@@ -1,5 +1,7 @@
 # Snapdragon 8 Elite hardware on the Galaxy S25 Ultra
 
+The [Oryon instruction and cache guide](oryon.md) and [heterogeneous roofline](roofline.md) extend this hardware inventory into testable measurement protocols.
+
 The first-run device is the U.S. Galaxy S25 Ultra **SM-S938U**, SM8750, AArch64, Android 17 / SDK 37, firmware S938USQSEDZL3 and a Linux 6.6.127 Android kernel. Samsung identifies the handset platform as Snapdragon 8 Elite for Galaxy. Qualcomm describes its CPU as 64-bit Oryon and lists Vulkan 1.3, OpenCL 3.0 FP and OpenGL ES 3.2 for Adreno. These product specifications describe the platform. The exact exposed device and features depend on the loader and firmware. [Samsung spec sheet](https://images.samsung.com/is/content/samsung/assets/us/business/mobile/phones/galaxy-s25/02052025/S25_Series_B2B_Spec_Sheet_HRc.pdf) · [Qualcomm product page](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform) · [Handset inventory](../results/sm-s938u-graphics.json)
 
 | Area | Handset evidence | Interpretation |

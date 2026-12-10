@@ -1,0 +1,46 @@
+{
+  "record_kind": "untimed correctness inventory",
+  "cycle": "0.2.0",
+  "device": "SM-S938U",
+  "architecture": "aarch64 Android",
+  "compiler": "Clang 21.1.8 (aarch64-unknown-linux-android24)",
+  "checks": [
+    {
+      "fixture": "arm-chains --verify",
+      "execution": "physical CPU",
+      "outcome": "exact",
+      "instruction_modes": ["u64-mul", "f32-mul", "neon-f32-mul", "neon-f16-mul"],
+      "chain_layouts": [1, 4],
+      "groups_per_layout": 3
+    },
+    {
+      "fixture": "mmap_check.py",
+      "execution": "Android app-private filesystem",
+      "outcome": "exact SHA-256 parity",
+      "bytes": 1048576
+    },
+    {
+      "fixture": "vulkan-compute --cpu-control",
+      "execution": "software Vulkan on local handset CPU",
+      "backend": "llvmpipe (LLVM 21.1.8, 128 bits)",
+      "outcome": "exact FP32 CPU parity",
+      "matrix_side": 17
+    },
+    {
+      "fixture": "opencl-matmul",
+      "execution": "compile on Termux",
+      "outcome": "compiled; physical dispatch pending"
+    },
+    {
+      "fixture": "htp-matvec",
+      "execution": "compile and link against ggml v79 build",
+      "outcome": "linked; physical dispatch pending",
+      "toolchain_source": "Markon101/qwen3-tts.cpp 01bf80e"
+    },
+    {
+      "fixture": "lab.py observe",
+      "execution": "passive existing-shell inspection",
+      "outcome": "one sample with no PID field in the output"
+    }
+  ]
+}
