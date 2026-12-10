@@ -11,3 +11,7 @@ build/microbench: examples/microbench.c
 test: build/microbench
 	python -m unittest discover -s tests
 	python tools/validate.py
+
+build/vulkan-device: examples/vulkan_device.c
+	mkdir -p build
+	$(CC) $(CFLAGS) $< -ldl -o $@

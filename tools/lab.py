@@ -35,12 +35,12 @@ def integer(path):
         return None
 
 
-def command(*args):
+def command(*args, env=None):
     if not shutil.which(args[0]):
         return {"status": "missing", "stdout": ""}
     try:
         run = subprocess.run(args, capture_output=True, text=True, errors="replace",
-                             timeout=8, check=False)
+                             timeout=8, check=False, env=env)
     except (OSError, subprocess.TimeoutExpired):
         return {"status": "unavailable", "stdout": ""}
     return {"status": "ok" if run.returncode == 0 else "failed", "stdout": run.stdout}
@@ -105,20 +105,50 @@ def sample(pid, start):
     }
 
 
-def graphics():
+def vendor_opencl_env():
+    if not Path("/vendor/lib64/libOpenCL.so").is_file() or not Path("/system/lib64/libc++.so").is_file():
+        return None
+    env = os.environ.copy()
+    search = ["/vendor/lib64", "/vendor/lib64/egl", "/system/lib64"]
+    if env.get("PREFIX"):
+        search.append(str(Path(env["PREFIX"]) / "lib"))
+    if env.get("LD_LIBRARY_PATH"):
+        search.append(env["LD_LIBRARY_PATH"])
+    env["LD_LIBRARY_PATH"] = ":".join(search)
+    preload = ["/system/lib64/libc++.so"]
+    if env.get("LD_PRELOAD"):
+        preload.append(env["LD_PRELOAD"])
+    env["LD_PRELOAD"] = ":".join(preload)
+    return env
+
+
+def graphics(vendor_opencl):
     vulkan = command("vulkaninfo", "--summary")
     opencl = command("clinfo", "-l")
-    icd = command("getprop", "ro.hardware.vulkan")
+    icd = prop("ro.hardware.vulkan")
     device_names = re.findall(r"^\s*deviceName\s*=\s*(.+)$", vulkan["stdout"], re.M)
     if vulkan["status"] == "ok" and not device_names:
         vulkan["status"] = "no_device"
-    devices = [line.strip() for line in opencl["stdout"].splitlines()
+    result = {"vulkan": {"status": vulkan["status"], "devices": device_names,
+                         "driver_property": icd},
+              "opencl": opencl_devices(opencl)}
+    binary = ROOT / "build/vulkan-device"
+    if binary.is_file() and Path("/system/lib64/libvulkan.so").is_file():
+        native = command(str(binary), "/system/lib64/libvulkan.so")
+        result["android_vulkan_loader"] = {
+            "status": native["status"], "devices": native["stdout"].splitlines()}
+    if vendor_opencl:
+        env = vendor_opencl_env()
+        result["vendor_opencl"] = (opencl_devices(command("clinfo", "-l", env=env))
+                                   if env is not None else {"status": "unavailable", "devices": []})
+    return result
+
+
+def opencl_devices(probe):
+    devices = [line.strip() for line in probe["stdout"].splitlines()
                if "Device " in line or "Platform " in line]
-    if opencl["status"] == "ok" and not devices:
-        opencl["status"] = "no_device"
-    return {"vulkan": {"status": vulkan["status"], "devices": device_names,
-                       "driver_property": icd["stdout"].strip() or None},
-            "opencl": {"status": opencl["status"], "devices": devices}}
+    status = probe["status"] if devices or probe["status"] != "ok" else "no_device"
+    return {"status": status, "devices": devices}
 
 
 def qnn():
@@ -202,6 +232,7 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     detect = sub.add_parser("detect", help="inventory device, visible sensors and SDK files")
     detect.add_argument("--graphics", action="store_true", help="run Vulkan and OpenCL enumerators")
+    detect.add_argument("--vendor-opencl", action="store_true", help="also try Android vendor library paths")
     bench = sub.add_parser("bench", help="run repeated native trials with child telemetry")
     bench.add_argument("mode", choices=("copy", "chase", "compute"))
     bench.add_argument("--binary", type=Path, default=ROOT / "build/microbench")
@@ -224,8 +255,8 @@ def main():
         if args.action == "detect":
             result = {"recorded_utc": timestamp(), "device": device(),
                       "host": sample(os.getpid(), time.monotonic()), "qnn": qnn()}
-            if args.graphics:
-                result["graphics"] = graphics()
+            if args.graphics or args.vendor_opencl:
+                result["graphics"] = graphics(args.vendor_opencl)
         else:
             result = benchmark(args)
         rendered = json.dumps(result, indent=2, allow_nan=False) + "\n"
