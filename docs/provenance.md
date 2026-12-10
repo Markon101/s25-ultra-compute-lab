@@ -18,7 +18,7 @@ A performance or placement claim should link to a local result, a stable public 
 | SYS-001 | Targeted examination of session history, build/launcher notes, scratch ports, package environment, CPU microbenchmark sources, backup scripts and media diagnostics. [Troubleshooting notes](termux.md) |
 | LLM-001 | Public orchestration docs plus recovered local placement and memory-limit observations. [Dialogue Chamber](https://github.com/Markon101/dialogue-chamber) |
 | NET-001 | Historical location-bearing network experiment and entropy/verification code. [Technical summary](networking-and-entropy.md) |
-| LEADS-001 | Keyword and file metadata across agent archives, shared downloads and local model/project trees. Bark, SDXL and klein leads lacked a publishable end-to-end handset benchmark. [Bark](speech.md) · [Diffusion](diffusion.md) |
+| LEADS-001 | First-cycle keyword and file-metadata scan across agent archives, shared downloads and local model/project trees. The later ASR-002 and DIFF-002 records refine those findings. [Bark](speech.md) · [Diffusion](diffusion.md) |
 | ASR-002 | Recovered CPU CLI timing output, local Bark GGUF header and installed Android app split. Private inputs and log contents remain with their owner. [Findings](bark3-asr.md) |
 | DIFF-002 | SHA-256 verification of the Nightmare APK and a sanitized inspection of labelled app exports. Runtime settings and elapsed times were unavailable. [Findings](diffusion.md) |
 | ORYON-002 | Read-only cache discovery and untimed instruction-chain correctness on the phone. [Oryon methods](oryon.md) · [Qualification inventory](../results/qualification-v0.2.json) |

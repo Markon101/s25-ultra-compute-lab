@@ -13,3 +13,5 @@
 | Cross-platform comparison and observer | Static report controls and synthetic parser tests | Python test suite; Linux procfs required for live observation |
 
 A hosted software backend passes the algorithm/control path independent of physical driver support. Every future device result should preserve its firmware, backend and scope in the [comparison contract](comparison.md). See the [untimed record](../results/qualification-v0.2.json) and the [research snapshots](releases/) for the code/research versions.
+
+At implementation commit `f9fc46e`, hosted ARM64 passed all four untimed instruction cases. Hosted Linux x64 passed schema checks and exact 17×17 FP32 parity on Mesa lavapipe and PoCL CPU device routes. [Portable CI receipt](https://github.com/Markon101/s25-ultra-compute-lab/actions/runs/48650613578)
