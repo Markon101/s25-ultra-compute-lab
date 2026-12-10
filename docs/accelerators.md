@@ -1,5 +1,7 @@
 # Adreno, Hexagon, QNN and workload placement
 
+For the phone-built ggml path, follow [Hexagon v79 with QEMU user mode](hexagon/build-on-phone.md). The [MOSS](hexagon/moss.md) and [Qwen3-TTS](hexagon/qwen3-tts.md) implementation notes trace graph placement, memory ownership, optimizations and correctness controls.
+
 ## Three separate paths
 
 | Path | Exercise from this lab | Evidence required before reporting acceleration |

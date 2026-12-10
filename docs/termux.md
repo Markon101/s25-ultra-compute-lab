@@ -21,6 +21,8 @@ pkg install rust golang cmake ninja pkg-config ffmpeg openssh mosh
 
 ## Troubleshooting from prior runs
 
+For a real multi-architecture build, see [Hexagon v79 with QEMU user mode](hexagon/build-on-phone.md). The phone ran the SDK's x86-64 tools during compilation, built the Android host natively, and ran the result on the integrated DSP.
+
 - A `codex` npm reinstall succeeded while the shell still resolved the Termux package. Compare `command -v codex` and `which -a codex`, then inspect the version of each resolved binary. Use `pkg upgrade codex` for the Termux-managed binary. [Termux package recipe](https://github.com/termux/termux-packages/blob/master/packages/codex/build.sh)
 - In one FFmpeg/libplacebo environment, both `ffmpeg` and `ffprobe` needed a process-local `LD_PRELOAD="$PREFIX/lib/libc++_shared.so"` after a missing `from_chars_floating_point` symbol. Start by checking versions and the loader. Keep this workaround local to the affected invocation.
 - `/tmp` was unusable in one Termux executor. `mktemp -d "${TMPDIR:-$PREFIX/tmp}/lab.XXXXXX"` or a project scratch directory worked. A process-table format accepted by GNU tools was rejected by the active `ps`; `ps -ef` was usable.

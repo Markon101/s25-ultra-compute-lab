@@ -1,5 +1,7 @@
 # Speech, diarization and neural audio on Termux
 
+The implementation deep dives cover the [shared on-phone Hexagon toolchain](hexagon/build-on-phone.md), [MOSS graph placement and resident transcription](hexagon/moss.md), and [Qwen3-TTS backend, vocoder and ICL changes](hexagon/qwen3-tts.md).
+
 ## MOSS Transcribe and Diarize
 
 The public fork demonstrates file and live transcription through ggml and Hexagon HTP on SM-S938U. The direct file/link defaults are Q8_0 and the live/local scanner paths default to Q4_0. Confirm the wrapper and compiled revision before comparing. The runtime expects the `moss_transcribe_diarize` architecture, `mtd.*` metadata, its tokenizer fields and a particular tensor layout. A MOSS-labelled GGUF using the older `moss` architecture and `stt.moss.*` layout fails this contract. The public setup guide records the Q8 model digest. The conversion guide lists the expected tensor schema. [Termux setup and model](https://github.com/Markon101/moss-transcribe.cpp/blob/2e0909a/docs/TERMUX_HTP.md) · [GGUF conversion](https://github.com/Markon101/moss-transcribe.cpp/blob/2e0909a/docs/conversion.md)

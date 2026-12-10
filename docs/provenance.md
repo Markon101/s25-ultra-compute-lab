@@ -6,6 +6,8 @@ A performance or placement claim should link to a local result, a stable public 
 |---|---|
 | LAB-001 | Native CPU source, compiler information, firmware, placement and individual trials. [Raw records](../results/) · [Native protocol](experiments.md) |
 | LAB-002 | Default loaders, Android Vulkan system loader, vendor OpenCL and an integer parity kernel. [Device record](../results/sm-s938u-opencl-smoke.json) |
+| HEX-001 | Pinned Qwen3-TTS v79 bring-up and NPU-Max build scripts, SDK/QEMU pins, QAIC recovery and MOSS runtime snapshot. [On-phone build and artifact handoff](hexagon/build-on-phone.md) |
+| HEX-002 | Historical graph and failure controls cross-checked against the MOSS published Termux source and Qwen3-TTS reports, pinned through the persistent reference cache. [MOSS](hexagon/moss.md) · [Qwen3-TTS](hexagon/qwen3-tts.md) |
 | MOSS-001 | Public Termux integration, GGUF contract, hybrid scheduling, timing and live capture controls. [MOSS validation at the reviewed revision](https://github.com/Markon101/moss-transcribe.cpp/blob/2e0909a/docs/HTP_VALIDATION.md) · [Performance at the same revision](https://github.com/Markon101/moss-transcribe.cpp/blob/2e0909a/docs/PERFORMANCE.md) |
 | QWEN-001 | Public graph/placement notes and cache commits. Local benchmark logs supplied additional context for cold startup, placement and missing sensor access. [Qwen3-TTS audit](https://github.com/Markon101/qwen3-tts.cpp/blob/experimental/npu-max/docs/NPU_MAX_BACKEND_AUDIT.md) |
 | CPU-001 | BangerLab's in-tree CPU scout and follow-up stereo DSP controls. [Pinned studio comparison](https://github.com/Markon101/BangerLab/blob/1bdc8f2/docs/PERFORMANCE.md) |

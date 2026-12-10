@@ -50,6 +50,7 @@ The copy arms differ in work and layout. The rates describe these CPU loops, wit
 | CPU topology, clocks, memory, thermals and battery | [Hardware](docs/hardware.md) |
 | Native development, Bionic, toolchains, process policy and remote work | [Android and Termux](docs/termux.md) |
 | GPU compute, QNN/QAIRT, FastRPC, HTP and mixed backends | [Accelerators](docs/accelerators.md) |
+| On-phone QEMU toolchain, Hexagon v79 builds and speech optimizations | [Build and runtime handoff](docs/hexagon/build-on-phone.md) · [MOSS](docs/hexagon/moss.md) · [Qwen3-TTS](docs/hexagon/qwen3-tts.md) |
 | MOSS, live AAudio, diarization, Qwen3-TTS, Mimi, vocoders and Bark | [Speech and neural audio](docs/speech.md) |
 | Stable Diffusion, SDXL and FLUX.2 klein | [Diffusion](docs/diffusion.md) |
 | llama.cpp, local/cloud agents and development workflows | [Agents and local LLMs](docs/agents-and-llms.md) |
