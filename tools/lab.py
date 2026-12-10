@@ -62,7 +62,7 @@ def device():
         "android_release": prop("ro.build.version.release"),
         "android_sdk": prop("ro.build.version.sdk"),
         "firmware_build": prop("ro.build.version.incremental"),
-        "kernel": platform.release(),
+        "kernel": os.uname().release,
         "architecture": platform.machine(),
         "configured_cpus": read("/sys/devices/system/cpu/present"),
         "online_cpus": read("/sys/devices/system/cpu/online"),
@@ -88,7 +88,7 @@ def thermal_zones():
     for path in sorted(THERMAL.glob("thermal_zone[0-9]*")):
         name = read(path / "type")
         value = integer(path / "temp")
-        if name and value is not None and -40000 <= value <= 160000:
+        if name and name.startswith(("cpu", "gpu", "nsp", "ddr", "battery", "skin")) and value is not None and -40000 <= value <= 160000:
             result[f"{path.name}:{name}"] = value
     return result
 
@@ -146,14 +146,13 @@ def bounded(low, high):
 def trial(args, index):
     cmd = [str(args.binary.resolve()), args.mode, str(args.workers),
            str(args.kib), str(args.iterations)]
-    child_env = os.environ.copy()
     # taskset constrains only the new benchmark process and its workers.
     if args.cpu_list:
         cmd = ["taskset", "-c", args.cpu_list, *cmd]
     start = time.monotonic()
     samples = []
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                          text=True, env=child_env) as proc:
+                          text=True) as proc:
         deadline = start + 12
         while proc.poll() is None and time.monotonic() < deadline:
             observed = sample(proc.pid, start)
